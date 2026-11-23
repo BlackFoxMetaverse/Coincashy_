@@ -64,19 +64,19 @@ export default function Nav() {
           <div id="top-ticker" className="top-ticker">
             <div className="ticker-inner">
               <a
-                href="https://devcon.org/en/"
+                href="https://www.binanceblockchainweek.com/event/Bangkok2026/Home-1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ticker-logo"
-                aria-label="Devcon 8 Mumbai"
+                aria-label="Binance Blockchain Week 2026 Bangkok"
               >
-                <span>DEVCON 8</span>
-                <span className="ticker-logo-sub">MUMBAI</span>
+                <span>BINANCE</span>
+                <span className="ticker-logo-sub">WEEK 2026</span>
               </a>
               <span className="ticker-text">
-                See you at the event &middot; <strong>3—6 November, 2026</strong>, Mumbai, India{' '}
+                Binance Blockchain Week &middot; <strong>November 28–29, 2026</strong>, Bangkok, Thailand{' '}
                 <a
-                  href="https://devcon.org/en/"
+                  href="https://www.binanceblockchainweek.com/event/Bangkok2026/Home-1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ticker-link"
