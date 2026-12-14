@@ -13,7 +13,6 @@ declare global {
 export default function Nav() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isTickerOpen, setIsTickerOpen] = useState(true);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -60,36 +59,6 @@ export default function Nav() {
   return (
     <>
       <header className={"nav" + (isMobileOpen ? " menu-open" : "") + (isScrolled ? " is-scrolled" : "")} id="nav">
-        {isTickerOpen && (
-          <div id="top-ticker" className="top-ticker">
-            <div className="ticker-inner">
-              <a
-                href="https://www.binanceblockchainweek.com/event/Bangkok2026/Home-1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ticker-logo"
-                aria-label="Binance Blockchain Week 2026 Bangkok"
-              >
-                <span>BINANCE</span>
-                <span className="ticker-logo-sub">WEEK 2026</span>
-              </a>
-              <span className="ticker-text">
-                Binance Blockchain Week &middot; <strong>November 28–29, 2026</strong>, Bangkok, Thailand{' '}
-                <a
-                  href="https://www.binanceblockchainweek.com/event/Bangkok2026/Home-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ticker-link"
-                >
-                  Meet us there ↗
-                </a>
-              </span>
-            </div>
-            <button className="ticker-close" data-close-ticker aria-label="Close banner" type="button" onClick={() => setIsTickerOpen(false)}>
-              <svg className="ic"><use href="#i-x" /></svg>
-            </button>
-          </div>
-        )}
         <div className="nav-bar">
           <Link className="brand" href="/" aria-label="Coincashy home" onClick={closeMobile}>
             <Image className="brand-logo logo-on-dark" src="/media/logo-white.png" alt="Coincashy" height={100} width={100} />
