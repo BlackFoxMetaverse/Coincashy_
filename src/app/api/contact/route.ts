@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-
-const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+import { buildHubSpotContext, getHubSpotSubmitEndpoint, isValidEmail } from '@/lib/hubspot';
 
 export async function POST(request: Request) {
   try {
@@ -46,43 +45,15 @@ export async function POST(request: Request) {
 
     const formattedMessage = messageLines.join('\n\n');
 
-    const portalId = process.env.HUBSPOT_PORTAL_ID || '247718972';
     const formId = process.env.HUBSPOT_FORM_ID || '1ad4e660-49c7-4823-b932-bb20c3872d76';
-    const region = (process.env.HUBSPOT_REGION || 'na2').toLowerCase();
+    const hubspotEndpoint = getHubSpotSubmitEndpoint(formId);
 
-    const baseHost = region === 'na2'
-      ? 'https://api-na2.hsforms.com'
-      : region === 'eu1'
-      ? 'https://api-eu1.hsforms.com'
-      : 'https://api.hsforms.com';
-
-    const hubspotEndpoint = `${baseHost}/submissions/v3/integration/submit/${portalId}/${formId}`;
-
-    // Extract client IP address from request headers
-    const forwarded = request.headers.get('x-forwarded-for');
-    const realIp = request.headers.get('x-real-ip');
-    const clientIp = forwarded ? forwarded.split(',')[0].trim() : (realIp || undefined);
-
-    // Extract HubSpot tracking cookie (hubspotutk)
-    const cookieHeader = request.headers.get('cookie') || '';
-    const cookieMatch = cookieHeader.match(/hubspotutk=([^;]+)/);
-    const hutk = (typeof data.hutk === 'string' && data.hutk.trim())
-      ? data.hutk.trim()
-      : (cookieMatch ? decodeURIComponent(cookieMatch[1].trim()) : undefined);
-
-    const context: Record<string, string> = {
-      pageUri: typeof data.pageUri === 'string' && data.pageUri.trim()
-        ? data.pageUri.trim()
-        : 'https://coincashy.io/contact',
+    const context = buildHubSpotContext(request, {
+      pageUri: data.pageUri,
+      hutk: data.hutk,
+      defaultPageUri: 'https://coincashy.io/contact',
       pageName: 'Coincashy - Contact Sales',
-    };
-
-    if (clientIp) {
-      context.ipAddress = clientIp;
-    }
-    if (hutk) {
-      context.hutk = hutk;
-    }
+    });
 
     const hubspotPayload = {
       submittedAt: Date.now(),

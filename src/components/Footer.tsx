@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import NewsletterForm from '@/components/NewsletterForm';
 
 export default function Footer() {
   return (
@@ -14,6 +15,7 @@ export default function Footer() {
               <Image className="brand-logo logo-on-paper" src="/media/logo-on-paper.png" alt=""  height={100} width={100} />
             </Link>
             <p className="f-desc">Crypto, stablecoins and fiat rails for people and businesses. Buy, sell and spend, or accept, convert and settle at scale.</p>
+            <NewsletterForm />
             <div className="f-social">
               <a href="https://x.com/coincashy" target="_blank" rel="noopener" aria-label="Coincashy on X"><svg className="bm" aria-hidden="true"><use href="#b-x" /></svg></a>
               <a href="https://t.me/coincashy" target="_blank" rel="noopener" aria-label="Coincashy on Telegram"><svg className="bm" aria-hidden="true"><use href="#b-telegram" /></svg></a>

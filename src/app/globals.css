@@ -1057,6 +1057,28 @@ textarea.input{height:auto;min-height:110px;padding:14px 16px;resize:vertical;li
 .f-social a:hover{color:var(--fg);border-color:var(--fg)}
 .f-social .bm{width:16px;height:16px}
 .f-social .ic{width:17px;height:17px}
+/* Footer newsletter signup */
+.nl{justify-self:stretch;width:100%;max-width:420px;display:grid;gap:10px;margin-block:4px 6px}
+.nl-title{font-size:.9rem;font-weight:600;color:var(--fg)}
+.nl-sub{font-size:.85rem;color:var(--fg-dim);line-height:1.45;margin-top:-4px}
+.nl-row{display:flex;gap:8px}
+.nl-input{flex:1;min-width:0;height:40px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:inherit;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
+.nl-input::placeholder{color:var(--fg-faint)}
+.nl-input:hover{border-color:var(--fg-dim)}
+.nl-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.nl-input[aria-invalid="true"]{border-color:var(--bad)}
+.nl-btn{flex:none}
+.nl-btn:disabled,.nl-input:disabled{opacity:.6;cursor:not-allowed}
+.nl-consent{display:flex;align-items:flex-start;gap:10px;font-size:.78rem;line-height:1.5;color:var(--fg-faint);cursor:pointer}
+.nl-consent input{flex:none;width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+.nl-consent a{color:var(--fg-dim);text-decoration:underline;text-underline-offset:2px}
+.nl-consent a:hover{color:var(--fg)}
+.nl-status{font-size:.82rem;line-height:1.45;min-height:0}
+.nl-status:empty{display:none}
+.nl-status.is-ok{color:var(--ok)}
+.nl-status.is-bad{color:var(--bad)}
+.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:380px){.nl-row{flex-direction:column}.nl-btn{width:100%}}
 .f-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}
 .f-col h4{font-size:.9rem;font-weight:600;color:var(--fg);margin-bottom:12px}
 .f-col a{display:block;padding:4px 0;color:var(--fg-dim);font-size:.9rem;line-height:1.4;transition:color .2s}
