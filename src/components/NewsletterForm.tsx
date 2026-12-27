@@ -47,7 +47,7 @@ export default function NewsletterForm() {
 
       if (res.ok && json?.success) {
         setStatus('success');
-        setMessage('Almost done! Check your inbox and click the link to confirm your subscription.');
+        setMessage('You’re subscribed to our newsletter. Thank you!');
         setEmail('');
         setConsent(false);
       } else {
